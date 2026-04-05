@@ -1,0 +1,131 @@
+import React, { useState } from 'react';
+import { Download, CheckCircle, PlayCircle, Award } from 'lucide-react';
+
+const YekaCleaningApp = () => {
+  const [currentModule, setCurrentModule] = useState(0);
+  const [showCertificate, setShowCertificate] = useState(false);
+  const [userName, setUserName] = useState("Alex");
+
+  const modules = [
+    {
+      title_am: "ምዕራፍ 1: ካይዘን (5S) እና ቢኤስሲ (BSC)",
+      title_en: "Module 1: Kaizen (5S) and BSC",
+      content_am: "ስለ 5S መርሆዎች (መለየት፣ ማደራጀት፣ ማፅዳት...) እና ውጤት ተኮር መለኪያ (BSC/KPI) አተገባበር።",
+      content_en: "Implementation of 5S principles and Result-oriented measurement (BSC/KPI).",
+      videoUrl: "#"
+    },
+    {
+      title_am: "ምዕራፍ 2: የኮሪደር ልማት እና የፅዳት ስታንዳርድ",
+      title_en: "Module 2: Corridor Development & Cleaning Standards",
+      content_am: "ከአዲሱ የኮሪደር ልማት ጋር የተገናኙ የፅዳት መመሪያዎች እና የቤት ለቤት ሽርክና ማህበራት አሰራር።",
+      content_en: "Cleaning guidelines related to the new Corridor development and residential associations.",
+      videoUrl: "#"
+    }
+  ];
+
+  const handleFinish = () => {
+    setShowCertificate(true);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F5F5F5] text-[#333333] font-sans p-4">
+      {/* Header */}
+      <header className="bg-[#2C2C2C] text-white p-6 rounded-xl shadow-lg mb-6 flex justify-between items-center">
+        <div>
+          <h1 className="text-xl font-bold italic">YEKA SMART CLEANSING ACADEMY</h1>
+          <p className="text-sm text-gray-300">የየካ ክፍለ ከተማ ፅዳት አስተዳደር ጽሕፈት ቤት</p>
+        </div>
+        <div className="bg-green-500 p-2 rounded-full"><CheckCircle size={24} /></div>
+      </header>
+
+      {!showCertificate ? (
+        <main className="max-w-4xl mx-auto">
+          <div className="bg-white p-8 rounded-2xl shadow-md border-t-4 border-[#2C2C2C]">
+            <h2 className="text-2xl font-bold mb-2">{modules[currentModule].title_am}</h2>
+            <h3 className="text-lg text-gray-500 mb-6 italic">{modules[currentModule].title_en}</h3>
+            
+            <div className="aspect-video bg-gray-200 rounded-xl mb-6 flex items-center justify-center border-2 border-dashed border-gray-400">
+              <div className="text-center">
+                <PlayCircle size={64} className="mx-auto text-[#2C2C2C] mb-2 cursor-pointer" />
+                <p>ቪዲዮውን እዚህ ጋር ይጫወቱ (Video Narration Placeholder)</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+              <div className="p-4 bg-gray-50 rounded-lg border-l-4 border-blue-500">
+                <p className="font-semibold mb-2">ስልጠናው በአማርኛ፡</p>
+                <p className="text-sm">{modules[currentModule].content_am}</p>
+              </div>
+              <div className="p-4 bg-gray-50 rounded-lg border-l-4 border-green-500 italic">
+                <p className="font-semibold mb-2 text-gray-700">Training in English:</p>
+                <p className="text-sm">{modules[currentModule].content_en}</p>
+              </div>
+            </div>
+
+            <div className="flex justify-between items-center">
+              <button 
+                onClick={() => setCurrentModule(prev => Math.max(0, prev - 1))}
+                className="px-6 py-2 bg-gray-300 rounded-lg font-bold hover:bg-gray-400"
+              >Back</button>
+              
+              {currentModule === modules.length - 1 ? (
+                <button 
+                  onClick={handleFinish}
+                  className="px-6 py-2 bg-[#2C2C2C] text-white rounded-lg font-bold hover:bg-black flex items-center gap-2"
+                ><Award size={20}/> Finish & Get Certificate</button>
+              ) : (
+                <button 
+                  onClick={() => setCurrentModule(prev => Math.min(modules.length - 1, prev + 1))}
+                  className="px-6 py-2 bg-[#2C2C2C] text-white rounded-lg font-bold hover:bg-black"
+                >Next Module</button>
+              )}
+            </div>
+          </div>
+        </main>
+      ) : (
+        /* Professional Certificate View */
+        <div className="max-w-5xl mx-auto bg-white p-12 border-[12px] border-double border-gray-300 shadow-2xl relative overflow-hidden" id="certificate">
+          {/* Watermark Seal */}
+          <div className="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
+             <img src="/yeka-seal-logo.png" alt="Seal" className="w-96 h-96" />
+          </div>
+
+          <div className="text-center mb-10 border-b-2 pb-6">
+            <h1 className="text-3xl font-serif font-bold text-[#2C2C2C]">የየካ ክፍለ ከተማ ፅዳት አስተዳደር ጽሕፈት ቤት</h1>
+            <h2 className="text-xl font-serif italic text-gray-600">Yeka Sub-City Cleaning Administration Office</h2>
+          </div>
+
+          <div className="text-center my-12">
+            <p className="text-lg mb-4">ይህ ሰርተፍኬት ለ</p>
+            <h3 className="text-4xl font-bold underline mb-4 text-[#2C2C2C] uppercase">{userName}</h3>
+            <p className="text-lg italic mb-8 italic">This is to certify that the above person has successfully completed the "Smart Woreda" Professional Training.</p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-12 mt-20">
+            <div className="text-center">
+              <p className="font-bold border-t-2 border-black pt-2">አቶ ቢሻው (Ato Bishaw)</p>
+              <p className="text-sm">የጽሕፈት ቤት ኃላፊ (Head of Office)</p>
+              <p className="text-xs italic text-blue-600 mt-1">[Signed Digitally]</p>
+            </div>
+            <div className="text-center">
+              <p className="font-bold border-t-2 border-black pt-2">አቶ አበራ ሙላት (Ato Abera Mulat)</p>
+              <p className="text-sm">አስተባባሪ (Coordinator)</p>
+              <p className="text-xs italic text-blue-600 mt-1">[Signed Digitally]</p>
+            </div>
+          </div>
+
+          <div className="mt-12 text-center">
+            <button 
+              onClick={() => window.print()} 
+              className="mt-6 px-8 py-3 bg-red-600 text-white rounded-full flex items-center gap-2 mx-auto hover:bg-red-800 transition shadow-lg"
+            >
+              <Download size={20} /> Download PDF Certificate
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default YekaCleaningApp;
